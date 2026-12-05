@@ -39,7 +39,29 @@
 </div></section>
 
 <footer><span>不是录取预测，而是一场关于自我与未来的探索。</span><small>Designed &amp; Created by yiyi</small></footer></main>
-<main id="conversation" hidden><section class="chat" aria-label="与 offer vibe 的私信"><div class="top"><span class="avatar" aria-hidden="true"><i></i></span><div><strong>Offer Vibe</strong><small>你的校园探索伙伴</small></div><div class="meter"><span id="stage"></span><span id="completed-count"></span><progress id="progress" value="0" aria-label="已确认答题进度"></progress></div></div><div id="history" role="log" aria-label="聊天记录" aria-live="polite"></div><div class="bottom" id="bottom"><p id="hint" role="status"></p><div id="navigation" hidden><button id="previous">上一题</button><button id="next" disabled>确认并继续</button></div><div class="entry"><button id="skip" type="button">跳过昵称</button><form id="composer"><input id="reply" aria-label="你的回复" autocomplete="off" maxlength="240"><button id="send" aria-label="发送消息" type="submit"><span aria-hidden="true" class="plane">➤</span></button></form></div></div></section></main>
+<main id="survey" hidden>
+  <form id="welcome" class="survey-card">
+    <h1>怎么称呼你？</h1><label for="nickname">昵称会出现在你的校园邀请函上。</label>
+    <input id="nickname" maxlength="32" placeholder="你的昵称（选填）" autocomplete="off">
+    <button class="cta" type="submit">开始答题</button>
+  </form>
+  <section id="survey-body" hidden aria-label="校园人格测试">
+    <div class="survey-progress">
+      <div class="progress-head"><strong id="stage"></strong><button id="open-guide" aria-haspopup="dialog">题目导览</button></div>
+      <progress id="progress" value="0" aria-label="已完成进度"></progress><small id="completed-count"></small>
+    </div>
+    <section class="survey-card" aria-labelledby="prompt">
+      <p id="question-number"></p><h1 id="prompt" tabindex="-1"></h1><div id="answers" role="group" aria-labelledby="prompt"></div>
+    </section>
+    <div class="survey-nav"><button id="previous">上一题</button><button id="next">下一题</button><button id="return-progress" hidden></button></div>
+    <p id="survey-hint"></p>
+  </section>
+  <p id="storage-note" role="status"></p>
+</main>
+<dialog id="question-guide" aria-labelledby="guide-title">
+  <div class="guide-head"><div><h2 id="guide-title">题目导览</h2><p id="guide-count"></p></div><button id="close-guide" aria-label="关闭题目导览">关闭</button></div>
+  <div id="guide-list"></div>
+</dialog>
 <main id="report" hidden aria-label="你的校园匹配报告"></main>
 <dialog id="access-dialog" aria-labelledby="access-title" aria-describedby="access-description">
 <button type="button" id="access-close" aria-label="关闭访问码弹窗">×</button>
@@ -52,4 +74,4 @@
 </form>
 <small>如尚未获得访问码，请联系你的购买渠道。</small>
 </dialog>
-<dialog id="about-dialog"><h2>关于这次匹配</h2><p>offer vibe 会陪你走过25 个情境，涵盖现实决策、情感与人际关系、科幻想象及校园偏好，在 2027 版 QS 世界大学综合排名前 50 所学校中，寻找与你的偏好最接近的校园画像。</p><p>可以打字，也可以点气泡回复。offer vibe 使用本地关键词和预设对话，拿不准时会请你确认。我们结合四维人格、十二项细分偏好和校园环境计算适配度。这个指数只用于探索校园气质，不代表录取概率、学校实力评价或科学心理测量结果。人格分类和学校属性均由 Offer Vibe 编辑设定。这四类并非 QS 官方分类，一所学校也可以拥有多种气质。昵称、选项顺序及答题记录仅保存在当前浏览器本地。重新开始可清除旧记录；未识别的文字不会保存。浏览器禁止存储时，仅在本次页面内保留进度。</p><p><a href="https://www.topuniversities.com/world-university-rankings/2027" target="_blank" rel="noopener">查看 QS 榜单</a></p><p>雨声采用 Mijesty 的实地录音 <a href="https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg" target="_blank" rel="noopener">Sound of light rainfall</a>，已转换音频格式。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p><p>首页照片均取自 Wikimedia Commons，以明信片画幅裁切。剑桥大学：<a href="https://commons.wikimedia.org/wiki/File:St_John%27s_College_Second_Court,_Cambridge,_UK_-_Diliff.jpg">Diliff</a>；香港科技大学：<a href="https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg">Hkust pao</a>。两图均采用 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。结果卡附各校图片署名和许可。</p><form method="dialog"><button>关闭说明</button></form></dialog><script src="profiles.js"></script><script src="stories.js"></script><script src="photos.js"></script><script src="personality-records.js"></script><script src="personality.js"></script><script src="matching.js"></script><script src="soundtracks.js"></script><script src="poster.js"></script><script src="report.js"></script><script src="access-config.js"></script><script src="app.js"></script></body></html>
+<dialog id="about-dialog"><h2>关于这次匹配</h2><p>offer vibe 会陪你走过25 个情境，涵盖现实决策、情感与人际关系、科幻想象及校园偏好，在 2027 版 QS 世界大学综合排名前 50 所学校中，寻找与你的偏好最接近的校园画像。</p><p>点选答案后自动进入下一题。你可以随时通过题目导览回顾和修改已答题目。我们结合四维人格、十二项细分偏好和校园环境计算适配度。这个指数只用于探索校园气质，不代表录取概率、学校实力评价或科学心理测量结果。人格分类和学校属性均由 Offer Vibe 编辑设定。这四类并非 QS 官方分类，一所学校也可以拥有多种气质。昵称、选项顺序及答题记录仅保存在当前浏览器本地。重新开始可清除旧记录。浏览器禁止存储时，仅在本次页面内保留进度。</p><p><a href="https://www.topuniversities.com/world-university-rankings/2027" target="_blank" rel="noopener">查看 QS 榜单</a></p><p>雨声采用 Mijesty 的实地录音 <a href="https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg" target="_blank" rel="noopener">Sound of light rainfall</a>，已转换音频格式。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p><p>首页照片均取自 Wikimedia Commons，以明信片画幅裁切。剑桥大学：<a href="https://commons.wikimedia.org/wiki/File:St_John%27s_College_Second_Court,_Cambridge,_UK_-_Diliff.jpg">Diliff</a>；香港科技大学：<a href="https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg">Hkust pao</a>。两图均采用 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。结果卡附各校图片署名和许可。</p><form method="dialog"><button>关闭说明</button></form></dialog><script src="profiles.js"></script><script src="stories.js"></script><script src="photos.js"></script><script src="personality-records.js"></script><script src="personality.js"></script><script src="matching.js"></script><script src="soundtracks.js"></script><script src="poster.js"></script><script src="report.js"></script><script src="access-config.js"></script><script src="app.js"></script></body></html>
