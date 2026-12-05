@@ -36,7 +36,7 @@ function paintPoster(canvas,r,image){
  block('校园气质趣味匹配 · 非官方录取通知或录取预测',70,1343,1060,53,28);
  const credit=s.photo.credit.includes('Peter Potrowl')?'© Peter Potrowl':s.photo.credit;
  block('校园照片（裁切） · '+s.photo.title+' / '+credit+' / '+s.photo.license,70,1404,1060,94,22);
- block('Designed & Created by Chiyi Zhu',70,1510,1060,45,28,true);
+ block('Designed & Created by yiyi',70,1510,1060,45,28,true);
  return canvas;
 }
 let offlinePhotoLoader;
@@ -57,34 +57,17 @@ async function posterImage(photo){
 function posterActions(parent,r){
  const tools=element('div','poster-tools'),preview=element('div','poster-preview'),note=element('p','share-status');
  note.setAttribute('role','status');parent.append(tools,preview,note);
- let blob,file;
  const generate=action(tools,'生成我的 Offer 海报',async()=>{
    generate.disabled=true;
    try{
      const img=await posterImage(r.top3[0].school.photo);
      const canvas=paintPoster(document.createElement('canvas'),r,img);
-     blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error()),'image/png'));
      const url=canvas.toDataURL('image/png'),png=element('img','');
      png.src=url;png.alt='可长按保存的校园匹配海报';
      const save=element('a','save-poster','保存 PNG 图片');save.href=url;save.download='Offer-Vibe.png';
      preview.replaceChildren(png,save);
-     if(typeof File==='function')file=new File([blob],'Offer-Vibe.png',{type:'image/png'});
      note.textContent='海报已生成。手机浏览器也可以长按图片保存。';
    }catch{note.textContent='海报生成失败，请重新加载校园照片后重试。'}
    generate.disabled=false;
  });
- function website(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:null}
- async function copy(url){
-   if(!url){note.textContent='本地预览没有公开网址；发布网站后即可复制链接。';return}
-   try{await navigator.clipboard.writeText(url);note.textContent='网站链接已复制。'}
-   catch{note.textContent='请长按或选中复制网站链接：'+url}
- }
- action(tools,'分享匹配结果',async()=>{
-   const url=website(),data={title:'Offer Vibe · Campus Match Result',text:'我的专属校园是'+r.top3[0].id+'。'};
-   if(url)data.url=url;
-   if(file&&navigator.canShare?.({files:[file]}))data.files=[file];
-   if(!navigator.share){if(file)note.textContent='长按海报保存，再通过你喜欢的应用分享。';else await copy(url);return}
-   try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')note.textContent='可以保存海报，或复制网站链接后分享。'}
- });
- action(tools,'复制网站链接',()=>copy(website()));
 }

@@ -98,7 +98,7 @@ function render(animate=false){
  const count=Object.keys(state.answers).length;
  $('stage').textContent=naming?'初次见面':String(index+1).padStart(2,'0')+' / '+bank.length;
  $('completed-count').textContent='已完成 '+count+' 题';
- $('progress').value=count;$('progress').setAttribute('aria-valuetext','已确认 '+count+' 道，共 '+bank.length+' 道');
+ $('progress').max=bank.length;$('progress').value=count;$('progress').setAttribute('aria-valuetext','已确认 '+count+' 道，共 '+bank.length+' 道');
  $('navigation').hidden=naming||done;$('previous').disabled=index===0;
  $('skip').hidden=!naming;$('bottom').hidden=done;
  $('reply').placeholder=naming?'你的昵称…':'输入选项字母、序号或关键词…';
@@ -169,9 +169,31 @@ $('composer').onsubmit=e=>{
 $('reply').oninput=()=>{$('send').disabled=!$('reply').value.trim()};
 $('previous').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('skip').onclick=()=>{if(state&&!state.nickname)nameSession('同学')};
-$('start').onclick=()=>{if(!$('landing').hidden){if(needsRestart)restart();else enter(fresh())}};
-$('resume').onclick=()=>{if(saved&&!$('landing').hidden)enter(saved)};
-$('about').onclick=()=>document.querySelector('dialog').showModal();
+const accessKey='offer-vibe.access';
+let unlocked=false,pendingEntry=null;
+try{unlocked=sessionStorage.getItem(accessKey)===offerVibeAccessCode}catch{}
+const accessDialog=$('access-dialog'),accessInput=$('access-input');
+function requestEntry(proceed){
+ if($('landing').hidden)return;
+ if(unlocked){proceed();return}
+ pendingEntry=proceed;accessInput.value='';$('access-error').textContent='';
+ accessDialog.showModal();accessInput.focus();
+}
+function dismissAccess(){pendingEntry=null;accessInput.value='';accessDialog.close()}
+$('access-close').onclick=dismissAccess;
+accessDialog.oncancel=()=>{pendingEntry=null;accessInput.value=''};
+$('access-form').onsubmit=e=>{
+ e.preventDefault();
+ if(!pendingEntry||!accessDialog.open)return;
+ if(accessInput.value!==offerVibeAccessCode){
+   $('access-error').textContent='访问码不正确，请重新输入';accessInput.select();return;
+ }
+ unlocked=true;try{sessionStorage.setItem(accessKey,offerVibeAccessCode)}catch{}
+ const proceed=pendingEntry;dismissAccess();proceed();
+};
+$('start').onclick=()=>requestEntry(()=>{if(needsRestart)restart();else enter(fresh())});
+$('resume').onclick=()=>{if(saved)requestEntry(()=>enter(saved))};
+$('about').onclick=()=>$('about-dialog').showModal();
 load();
 const background=new Audio();
 background.preload='none';
@@ -180,12 +202,12 @@ background.loop=true;
 background.volume=.35;
 const ambient=$('ambient');
 function showSoundState(){
- ambient.textContent=background.paused?'开启雨声':'关闭雨声';
+ ambient.textContent=background.paused?'开启背景音':'关闭背景音';
  ambient.setAttribute('aria-pressed',String(!background.paused));
 }
 background.addEventListener('play',showSoundState);
 background.addEventListener('pause',showSoundState);
 ambient.onclick=async()=>{
  if(!background.paused){background.pause();return;}
- try{await background.play();}catch{showSoundState();ambient.textContent='重试雨声';}
+ try{await background.play();}catch{showSoundState();}
 };

@@ -67,7 +67,7 @@ function showReport(r){
    element('p','',p.meaning+'。'+(r.compound.length>1?'你的画像也呈现'+r.compound.slice(1).map(k=>personas[k].archetype).join('、')+'的倾向，这些维度与最高分相差不超过 10 分。':'')));
  root.append(identity);
  const hero=element('section','report-hero'),letter=element('div','');
- letter.append(element('p','eyebrow','Your Best Match'),element('p','',r.nickname+'，你的专属校园是'),
+ letter.append(element('p','eyebrow','Your Best Match'),element('p','',r.nickname+'，谢谢你聊到最后。你的专属校园是'),
    element('h1','',s.name),element('p','english',s.englishName),element('strong','hero-score',percent(winner)+' 适配度'),
    element('p','',s.country+' · '+s.city+' ｜ QS '+s.qsYear+' #'+s.qsRank+' ｜ '+personas[s.primaryCategory].name),
    element('p','',affinity(winner)),element('small','','适配度衡量校园气质的相似程度，不代表录取概率。'));
@@ -83,7 +83,7 @@ function showReport(r){
  const tabs=element('div','compare-tabs'),chart=element('div','chart-panel');portrait.append(tabs,chart);
  const list=reportSection(root,'你的 Top 3 校园'),cards=element('div','school-cards');list.append(cards);
  const analysis=reportSection(root,'你的选择，怎样连成这份结果？');
- for(const [id,title] of [['fund','你愿意长期投入的事'],['traffic','你解决问题的方式'],['learning','你期待的大学教育']]){
+ for(const [id,title] of [['fund','你愿意长期投入的事'],['parallel','在平行宇宙里，你想尝试的事'],['learning','你期待的大学教育']]){
    const answer=r.evidence.find(a=>a.questionId===id);
    analysis.append(element('h3','',title),element('p','','你选择了「'+answer.label+'」。'));
  }
